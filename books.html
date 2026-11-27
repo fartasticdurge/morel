@@ -123,21 +123,19 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
     </div>
   </div>
 
-  <div class="books-block">
-    <p class="item-label">books</p>
 
     <div class="book-accordion" id="companionship">
       <div class="book-header">
         <span class="book-header-title">companionship</span>
-        <span class="book-header-toggle">+</span>
       </div>
-<p class="book-status">available now</p>
+
 <a href="https://www.amazon.com/dp/B0H2RLW4RR/" class="book-cover" target="_blank" rel="noopener">
   <div class="cover-rule-l"></div>
   <div class="cover-corner"></div>
   <img src="content/companionship_front_cover.jpg" alt="companionship cover">
   <div class="cover-rule-b"></div>
 </a>
+
         </a>
         <p class="book-desc">a man in tallinn has found the one job no man is supposed to want. paid companion for the lonely, the isolated, the elderly. the role exists in european legislation but not in culture, designed for women, borrowed from a practice that only makes sense in japan. he does it anyway, and he is good at it.
 the job asks him to be present for everyone. he is. the rest of his life arranges itself around that fact.</p>
@@ -146,19 +144,10 @@ the job asks him to be present for everyone. he is. the rest of his life arrange
           <a href="https://www.barnesandnoble.com/w/companionship-ic-morel/1150284899" class="book-buy" target="_blank" rel="noopener">barnes &amp; noble →</a>
           <a href="https://www.kobo.com/us/en/ebook/companionship-1" class="book-buy" target="_blank" rel="noopener">kobo →</a>
         </div>
-        <div class="reviews">
-          <div class="review">
-            <p class="review-quote">a literary titan silver book award winner</p>
-            <p class="review-attr"><a href="https://literarytitan.com/2026/08/07/literary-titan-silver-book-award-18/" target="_blank" rel="noopener">Literary Titan</a></p>
-          </div>
-          <div class="review">
-            <p class="review-quote">featured in the No. 18 edition of Kirkus Reviews</p>
-            <p class="review-attr"><a href="https://issuu.com/kirkus-reviews/docs/september_15_2026_volume_xciv_no" target="_blank" rel="noopener">Kirkus</a></p>
-          </div>
           </div>
           <div class="review">
             <p class="review-quote">"an incisive novel about relationships, both of the organic and paid-for varieties."</p>
-            <p class="review-attr"><a href="https://www.kirkusreviews.com/book-reviews/ic-morel/companionship/" target="_blank" rel="noopener">Kirkus</a></p>
+            <p class="review-attr"><a href="https://www.kirkusreviews.com/book-reviews/ic-morel/companionship/" target="_blank" rel="noopener">Kirkus →</a></p>
           </div>
           <div class="review">
             <p class="review-quote">"a character study of a man who's very good at closeness and not very good at being known... conversational, melancholy, and often uncomfortably perceptive about the way people outsource connection while still needing it to feel real."</p>
@@ -166,59 +155,65 @@ the job asks him to be present for everyone. he is. the rest of his life arrange
           </div>
           <div class="review">
             <p class="review-quote">"a short read well worth taking, no matter which genre you enjoy."</p>
-            <p class="review-attr"><a href="https://reedsy.com/discovery/book/companionship-ic-morel#review" target="_blank" rel="noopener">Robert Cain - Reedsy</a></p>
+            <p class="review-attr"><a href="https://reedsy.com/discovery/book/companionship-ic-morel#review" target="_blank" rel="noopener">Robert Cain - Reedsy →</a></p>
           </div>
           <div class="review">
             <p class="review-quote">"yes, this one was hard. but I did keep thinking about it, especially about loneliness, emotional labor, intimacy, and what happens when something as human as companionship is converted into a service."</p>
-            <p class="review-attr"><a href="https://www.riteoffancy.com/2026/10/companionship-ic-morel-short-summary.html" target="_blank" rel="noopener">a.d. elliott - Rite of Fancy</a></p>
+            <p class="review-attr"><a href="https://www.riteoffancy.com/2026/10/companionship-ic-morel-short-summary.html" target="_blank" rel="noopener">a.d. elliott - Rite of Fancy →</a></p>
+          </div>
+            <div class="review">
+            <p class="review-quote">featured in the No. 18 edition of Kirkus Reviews</p>
+            <p class="review-attr"><a href="https://issuu.com/kirkus-reviews/docs/september_15_2026_volume_xciv_no" target="_blank" rel="noopener">Kirkus →</a></p>
           </div>
           <div class="review">
-            <p class="review-quote">"quiet, sharp, and devastating in the way it turns ordinary moments — a hug, a meal, a logged appointment — into something full of meaning."</p>
-            <p class="review-attr"><a href="https://www.goodreads.com/book/show/252814986-companionship" target="_blank" rel="noopener">JenniferARCReads - Goodreads</a></p>
+            <p class="review-quote">a literary titan silver book award winner</p>
+            <p class="review-attr"><a href="https://literarytitan.com/2026/08/07/literary-titan-silver-book-award-18/" target="_blank" rel="noopener">Literary Titan →</a></p>
           </div>
           <div class="review">
             <p class="review-quote">author interview</p>
-            <p class="review-attr"><a href="https://literarytitan.com/2026/07/14/modern-stoicism/" target="_blank" rel="noopener">Literary Titan</a></p>
+            <p class="review-attr"><a href="https://literarytitan.com/2026/07/14/modern-stoicism/" target="_blank" rel="noopener">Literary Titan →</a></p>
           </div>
+    <footer>
+    <p class="footer-copy">© i·c morel</p>
+    </footer>
         </div>
       </div>
     </div>
-
   </div>
-
-  <footer>
-    <p class="footer-copy">© i·c morel</p>
-  </footer>
-
 </div>
-<script>
-document.querySelectorAll('.book-accordion').forEach(acc => {
-  const header = acc.querySelector('.book-header');
-  const toggle = acc.querySelector('.book-header-toggle');
-  header.addEventListener('click', function(){
-    const isOpen = acc.classList.contains('open');
-    document.querySelectorAll('.book-accordion').forEach(a => {
-      a.classList.remove('open');
-      a.querySelector('.book-header-toggle').textContent = '+';
-    });
-    if(!isOpen){
-      acc.classList.add('open');
-      toggle.textContent = '−';
-      if(acc.id) history.replaceState(null,'','#'+acc.id);
-    } else {
-      history.replaceState(null,'',window.location.pathname);
-    }
-  });
-});
 
-if(window.location.hash){
-  const target = document.querySelector(window.location.hash);
-  if(target && target.classList.contains('book-accordion')){
-    target.classList.add('open');
-    target.querySelector('.book-header-toggle').textContent = '−';
-    setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),100);
+<script>
+  document.querySelectorAll('.book-accordion').forEach(acc => {
+    const header = acc.querySelector('.book-header');
+    const toggle = acc.querySelector('.book-header-toggle');
+    header.addEventListener('click', function () {
+      const isOpen = acc.classList.contains('open');
+      document.querySelectorAll('.book-accordion').forEach(a => {
+        a.classList.remove('open');
+        a.querySelector('.book-header-toggle').textContent = '+';
+      });
+      if (!isOpen) {
+        acc.classList.add('open');
+        toggle.textContent = '−';
+        if (acc.id) history.replaceState(null, '', '#' + acc.id);
+      } else {
+        history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  });
+
+
+
+  if (window.location.hash) {
+    const target = document.querySelector(window.location.hash);
+    if (target && target.classList.contains('book-accordion')) {
+      target.classList.add('open');
+      target.querySelector('.book-header-toggle').textContent = '−';
+      setTimeout(() => target.scrollIntoView({behavior: 'smooth', block: 'start'}), 100);
+    }
   }
-}
+
+
 </script>
 </body>
 </html>
