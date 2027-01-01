@@ -13,34 +13,49 @@
 :root{
   --ink:#0e0d0b;
   --paper:#f5f0e8;
-  --dim:#7a7268;
-  --accent:#8b3a2a;
+  --body:#c9beb0;
+  --dim:#a39a8d;
+  --quiet:#8a8175;
+  --accent:#d1665a;
   --faint:#2a2620;
 }
-body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100vh;display:flex;justify-content:center;padding:3rem 1.5rem}
+body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100vh;display:flex;justify-content:center;padding:2.5rem 1.25rem 4rem}
 
-.page{width:100%;max-width:420px;display:flex;flex-direction:column;gap:0}
+.page{width:100%;max-width:620px;border:1px solid var(--faint);padding:2.2rem 2rem;position:relative}
 
-.name{font-weight:300;font-style:italic;font-size:clamp(3.2rem,12vw,4.8rem);line-height:0.88;letter-spacing:-0.02em;color:var(--paper);margin-bottom:0.8rem}
+/* corner marks */
+.cm{position:absolute;width:10px;height:10px}
+.cm.tl{top:-5px;left:-5px;border-top:0.5px solid var(--dim);border-left:0.5px solid var(--dim)}
+.cm.tr{top:-5px;right:-5px;border-top:0.5px solid var(--dim);border-right:0.5px solid var(--dim)}
+.cm.bl{bottom:-5px;left:-5px;border-bottom:0.5px solid var(--dim);border-left:0.5px solid var(--dim)}
+.cm.br{bottom:-5px;right:-5px;border-bottom:0.5px solid var(--dim);border-right:0.5px solid var(--dim)}
+
+.name{font-weight:300;font-style:italic;font-size:clamp(2.8rem,10vw,4rem);line-height:0.88;letter-spacing:-0.02em;color:var(--paper);margin-bottom:0.6rem}
 .surname{font-style:normal;color:var(--accent);display:block}
+.descriptor{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:300;letter-spacing:0.2em;color:var(--dim);text-transform:lowercase;margin-bottom:1.3rem}
 
-.descriptor{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:300;letter-spacing:0.18em;color:var(--dim);text-transform:lowercase;margin-bottom:1.2rem}
+.double-rule{border:none;border-top:3px double var(--quiet)}
 
-.nav-row{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding-bottom:1.6rem;border-bottom:0.5px solid var(--faint)}
+/* nav between rules */
+.nav-row{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:0.8rem 0;border-bottom:0.5px solid var(--faint);margin-bottom:2.2rem}
 .ndiv{width:0.5px;height:12px;background:var(--faint);flex-shrink:0}
+.nav-row .spacer{flex:1}
 
 .nav-icon{display:flex;align-items:center;justify-content:center;position:relative;text-decoration:none}
 .nav-icon img{width:20px;height:20px;display:block;opacity:0.45;transition:opacity 0.2s}
 .nav-icon:hover img{opacity:1}
-.nav-icon-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.nav-icon-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none}
 .nav-icon:hover .nav-icon-label{opacity:1}
 .icon-group{display:flex;align-items:center;gap:1.2rem}
 
-.contact-block{margin-top:2.5rem}
-.item-label{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:lowercase;color:var(--accent);margin-bottom:0.9rem}
+.contact-block{margin-top:2rem}
+.item-label{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.item-label span{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.22em;text-transform:lowercase;color:var(--accent);white-space:nowrap}
+.item-label::after{content:'';flex:1;border-top:0.5px solid var(--faint)}
 
-.note{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.05rem;color:#a09688;line-height:1.7;margin-bottom:1rem}
+.note{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.05rem;color:var(--body);line-height:1.7;margin-bottom:1rem}
 
+.scam-note{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--accent);font-style:italic;margin-bottom:2rem;line-height:1.8}
 
 form{display:flex;flex-direction:column;gap:0}
 
@@ -50,21 +65,27 @@ form{display:flex;flex-direction:column;gap:0}
 label{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:lowercase;color:var(--accent);margin-bottom:0.5rem}
 
 input, textarea{background:transparent;border:none;outline:none;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:1.05rem;color:var(--paper);width:100%;resize:none}
-input::placeholder, textarea::placeholder{color:var(--faint)}
+input::placeholder, textarea::placeholder{color:var(--quiet)}
 textarea{min-height:100px;line-height:1.6}
 
 .submit-row{margin-top:1.8rem;display:flex;justify-content:flex-end}
-button[type="submit"]{background:transparent;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:0.65rem;font-weight:300;letter-spacing:0.2em;text-transform:lowercase;color:var(--dim);padding:0;border-bottom:0.5px solid var(--faint);padding-bottom:2px;transition:color 0.2s,border-color 0.2s}
-button[type="submit"]:hover{color:var(--paper);border-color:#5a5040}
+button[type="submit"]{background:transparent;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:0.65rem;font-weight:300;letter-spacing:0.2em;text-transform:lowercase;color:var(--accent);padding:0;border-bottom:0.5px solid var(--faint);padding-bottom:2px;transition:color 0.2s,border-color 0.2s}
+button[type="submit"]:hover{color:var(--paper);border-color:var(--quiet)}
 
-.success{display:none;margin-top:2rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:#a09688}
+.success{display:none;margin-top:2rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--body)}
 
-footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);display:flex;justify-content:flex-end}
-.footer-copy{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:#2e2b26;text-transform:lowercase}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:3px double var(--quiet);display:flex;justify-content:space-between}
+.footer-copy{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--quiet);text-transform:lowercase}
+
+@media (max-width:540px){
+  .page{padding:1.6rem 1.2rem}
+}
 </style>
 </head>
 <body>
 <div class="page">
+
+  <div class="cm tl"></div><div class="cm tr"></div><div class="cm bl"></div><div class="cm br"></div>
 
   <div class="name">
     <span>i·c</span>
@@ -72,6 +93,8 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
   </div>
 
   <p class="descriptor">fiction &amp; poetry writer</p>
+
+  <hr class="double-rule">
 
   <div class="nav-row">
     <div class="icon-group">
@@ -92,7 +115,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
         <span class="nav-icon-label">contact</span>
       </a>
     </div>
-    <div class="ndiv"></div>
+    <div class="spacer"></div>
     <div class="icon-group">
       <a href="https://www.instagram.com/i.c.morel/" class="nav-icon" target="_blank" rel="noopener">
         <img src="icons/icon-instagram.svg" alt="instagram">
@@ -110,9 +133,9 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
   </div>
 
   <div class="contact-block">
-    <p class="item-label">contact</p>
+    <p class="item-label"><span>contact</span></p>
     <p class="note">for inquiries, submissions, or correspondence.</p>
-    <p style="font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.1em;color:var(--accent);font-style:italic;margin-bottom:2rem;line-height:1.8">if your message involves an opportunity that requires my wallet, please spare us both.</p>
+    <p class="scam-note">if your message involves an opportunity that requires my wallet, please spare us both.</p>
 
     <form action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="665fb49d-0a5c-47d0-8127-a20fc03bec40">
@@ -141,6 +164,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
 
   <footer>
     <p class="footer-copy">© i·c morel</p>
+    <p class="footer-copy">icmorel.com</p>
   </footer>
 
 </div>

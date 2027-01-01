@@ -13,31 +13,45 @@
 :root{
   --ink:#0e0d0b;
   --paper:#f5f0e8;
-  --dim:#7a7268;
-  --accent:#8b3a2a;
+  --body:#c9beb0;
+  --dim:#a39a8d;
+  --quiet:#8a8175;
+  --accent:#d1665a;
   --faint:#2a2620;
 }
-body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100vh;display:flex;justify-content:center;padding:3rem 1.5rem}
+body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100vh;display:flex;justify-content:center;padding:2.5rem 1.25rem 4rem}
 
-.page{width:100%;max-width:420px;display:flex;flex-direction:column;gap:0}
+.page{width:100%;max-width:620px;border:1px solid var(--faint);padding:2.2rem 2rem;position:relative}
 
-.name{font-weight:300;font-style:italic;font-size:clamp(3.2rem,12vw,4.8rem);line-height:0.88;letter-spacing:-0.02em;color:var(--paper);margin-bottom:0.8rem}
+/* corner marks */
+.cm{position:absolute;width:10px;height:10px}
+.cm.tl{top:-5px;left:-5px;border-top:0.5px solid var(--dim);border-left:0.5px solid var(--dim)}
+.cm.tr{top:-5px;right:-5px;border-top:0.5px solid var(--dim);border-right:0.5px solid var(--dim)}
+.cm.bl{bottom:-5px;left:-5px;border-bottom:0.5px solid var(--dim);border-left:0.5px solid var(--dim)}
+.cm.br{bottom:-5px;right:-5px;border-bottom:0.5px solid var(--dim);border-right:0.5px solid var(--dim)}
+
+.name{font-weight:300;font-style:italic;font-size:clamp(2.8rem,10vw,4rem);line-height:0.88;letter-spacing:-0.02em;color:var(--paper);margin-bottom:0.6rem}
 .surname{font-style:normal;color:var(--accent);display:block}
+.descriptor{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:300;letter-spacing:0.2em;color:var(--dim);text-transform:lowercase;margin-bottom:1.3rem}
 
-.descriptor{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:300;letter-spacing:0.18em;color:var(--dim);text-transform:lowercase;margin-bottom:1.2rem}
+.double-rule{border:none;border-top:3px double var(--quiet)}
 
-.nav-row{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding-bottom:1.6rem;border-bottom:0.5px solid var(--faint)}
+/* nav between rules */
+.nav-row{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:0.8rem 0;border-bottom:0.5px solid var(--faint);margin-bottom:2.2rem}
 .ndiv{width:0.5px;height:12px;background:var(--faint);flex-shrink:0}
+.nav-row .spacer{flex:1}
 
 .nav-icon{display:flex;align-items:center;justify-content:center;position:relative;text-decoration:none}
 .nav-icon img{width:20px;height:20px;display:block;opacity:0.45;transition:opacity 0.2s}
 .nav-icon:hover img{opacity:1}
-.nav-icon-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.nav-icon-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none}
 .nav-icon:hover .nav-icon-label{opacity:1}
 .icon-group{display:flex;align-items:center;gap:1.2rem}
 
-.writing-block{margin-top:2.5rem}
-.item-label{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:lowercase;color:var(--accent);margin-bottom:0.9rem}
+.writing-block{margin-top:2rem}
+.item-label{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.item-label span{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.22em;text-transform:lowercase;color:var(--accent);white-space:nowrap}
+.item-label::after{content:'';flex:1;border-top:0.5px solid var(--faint)}
 
 .writing-entry{border-top:0.5px solid var(--faint)}
 .writing-entry:last-of-type{border-bottom:0.5px solid var(--faint)}
@@ -45,29 +59,36 @@ body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100
 
 .entry-header{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:0.85rem 0;cursor:pointer}
 .entry-header:hover .wl-title{color:var(--paper)}
-.wl-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.15rem;color:#a09688;transition:color 0.2s;flex:1}
+.wl-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.15rem;color:var(--body);transition:color 0.2s;flex:1}
 .wl-right{display:flex;align-items:baseline;gap:0.8rem;flex-shrink:0}
-.wl-meta{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--faint);white-space:nowrap}
-.wl-toggle{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--faint);transition:color 0.2s;line-height:1}
+.wl-meta{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--quiet);white-space:nowrap}
+.wl-toggle{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--quiet);transition:color 0.2s;line-height:1}
 .entry-header:hover .wl-toggle{color:var(--dim)}
 .writing-entry.open .wl-toggle{color:var(--accent)}
 
 .entry-body{overflow:hidden;max-height:0;transition:max-height 0.4s ease, opacity 0.3s ease;opacity:0}
 .writing-entry.open .entry-body{max-height:2000px;opacity:1}
 
-.entry-text{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:1.05rem;line-height:1.9;color:#a09688;padding:0.2rem 0 1.4rem;white-space:pre-wrap}
+.entry-text{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:1.05rem;line-height:1.9;color:var(--body);padding:0.2rem 0 1.4rem;white-space:pre-wrap}
 
 .show-more-row{margin-top:1.2rem;display:flex;justify-content:center}
-.show-more{background:transparent;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:0.65rem;font-weight:300;letter-spacing:0.2em;text-transform:lowercase;color:var(--dim);border-bottom:0.5px solid var(--faint);padding-bottom:2px;transition:color 0.2s,border-color 0.2s}
-.show-more:hover{color:var(--paper);border-color:#5a5040}
+.show-more{background:transparent;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:0.65rem;font-weight:300;letter-spacing:0.2em;text-transform:lowercase;color:var(--accent);border-bottom:0.5px solid var(--faint);padding-bottom:2px;transition:color 0.2s,border-color 0.2s}
+.show-more:hover{color:var(--paper);border-color:var(--quiet)}
 .show-more-row.hidden{display:none}
 
-footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);display:flex;justify-content:flex-end}
-.footer-copy{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:#2e2b26;text-transform:lowercase}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:3px double var(--quiet);display:flex;justify-content:space-between}
+.footer-copy{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--quiet);text-transform:lowercase}
+.footer-copy a{color:inherit;text-decoration:none}
+
+@media (max-width:540px){
+  .page{padding:1.6rem 1.2rem}
+}
 </style>
 </head>
 <body>
 <div class="page">
+
+  <div class="cm tl"></div><div class="cm tr"></div><div class="cm bl"></div><div class="cm br"></div>
 
   <div class="name">
     <span>i·c</span>
@@ -75,6 +96,8 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
   </div>
 
   <p class="descriptor">fiction &amp; poetry writer</p>
+
+  <hr class="double-rule">
 
   <div class="nav-row">
     <div class="icon-group">
@@ -95,7 +118,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
         <span class="nav-icon-label">contact</span>
       </a>
     </div>
-    <div class="ndiv"></div>
+    <div class="spacer"></div>
     <div class="icon-group">
       <a href="https://www.instagram.com/i.c.morel/" class="nav-icon" target="_blank" rel="noopener">
         <img src="icons/icon-instagram.svg" alt="instagram">
@@ -105,7 +128,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
         <img src="icons/icon-goodreads.svg" alt="goodreads">
         <span class="nav-icon-label">goodreads</span>
       </a>
-	  <a href="https://substack.com/@icmorel" class="nav-icon" target="_blank" rel="noopener">
+      <a href="https://substack.com/@icmorel" class="nav-icon" target="_blank" rel="noopener">
         <img src="icons/icon-substack.svg" alt="substack">
         <span class="nav-icon-label">substack</span>
       </a>
@@ -113,7 +136,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
   </div>
 
   <div class="writing-block">
-    <p class="item-label">works</p>
+    <p class="item-label"><span>works</span></p>
     <div id="works-list"></div>
     <div class="show-more-row hidden">
       <button class="show-more">show more</button>
@@ -121,7 +144,8 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
   </div>
 
   <footer>
-    <p class="footer-copy"><a href="notes.html" style="color:inherit;text-decoration:none">© i·c morel</a></p>
+    <p class="footer-copy"><a href="notes.html">© i·c morel</a></p>
+    <p class="footer-copy">icmorel.com</p>
   </footer>
 
 </div>

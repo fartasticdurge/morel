@@ -13,72 +13,104 @@
 :root{
   --ink:#0e0d0b;
   --paper:#f5f0e8;
-  --dim:#9a9288;
-  --accent:#8b3a2a;
+  --body:#c9beb0;
+  --dim:#a39a8d;
+  --quiet:#8a8175;
+  --accent:#d1665a;
   --faint:#2a2620;
 }
-body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100vh;display:flex;justify-content:center;padding:3rem 1.5rem}
+body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100vh;display:flex;justify-content:center;padding:2.5rem 1.25rem 4rem}
 
-.page{width:100%;max-width:420px;display:flex;flex-direction:column;gap:0}
+.page{width:100%;max-width:620px;border:1px solid var(--faint);padding:2.2rem 2rem;position:relative}
 
-.name{font-weight:300;font-style:italic;font-size:clamp(3.2rem,12vw,4.8rem);line-height:0.88;letter-spacing:-0.02em;color:var(--paper);margin-bottom:0.8rem}
+/* corner marks */
+.cm{position:absolute;width:10px;height:10px}
+.cm.tl{top:-5px;left:-5px;border-top:0.5px solid var(--dim);border-left:0.5px solid var(--dim)}
+.cm.tr{top:-5px;right:-5px;border-top:0.5px solid var(--dim);border-right:0.5px solid var(--dim)}
+.cm.bl{bottom:-5px;left:-5px;border-bottom:0.5px solid var(--dim);border-left:0.5px solid var(--dim)}
+.cm.br{bottom:-5px;right:-5px;border-bottom:0.5px solid var(--dim);border-right:0.5px solid var(--dim)}
+
+.name{font-weight:300;font-style:italic;font-size:clamp(2.8rem,10vw,4rem);line-height:0.88;letter-spacing:-0.02em;color:var(--paper);margin-bottom:0.6rem}
 .surname{font-style:normal;color:var(--accent);display:block}
+.descriptor{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:300;letter-spacing:0.2em;color:var(--dim);text-transform:lowercase;margin-bottom:1.3rem}
 
-.descriptor{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:300;letter-spacing:0.18em;color:var(--dim);text-transform:lowercase;margin-bottom:1.2rem}
+.double-rule{border:none;border-top:3px double var(--quiet)}
 
-.nav-row{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding-bottom:1.6rem;border-bottom:0.5px solid var(--faint)}
+/* nav between rules */
+.nav-row{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:0.8rem 0;border-bottom:0.5px solid var(--faint);margin-bottom:2.2rem}
 .ndiv{width:0.5px;height:12px;background:var(--faint);flex-shrink:0}
-
 .nav-icon{display:flex;align-items:center;justify-content:center;position:relative;text-decoration:none}
 .nav-icon img{width:20px;height:20px;display:block;opacity:0.45;transition:opacity 0.2s}
 .nav-icon:hover img{opacity:1}
-.nav-icon-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.nav-icon-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none}
 .nav-icon:hover .nav-icon-label{opacity:1}
 .icon-group{display:flex;align-items:center;gap:1.2rem}
+.nav-row .spacer{flex:1}
 
-.books-block{margin-top:2.5rem}
-.item-label{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:lowercase;color:var(--accent);margin-bottom:0.9rem}
+.item-label{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.item-label span{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.22em;text-transform:lowercase;color:var(--accent);white-space:nowrap}
+.item-label::after{content:'';flex:1;border-top:0.5px solid var(--faint)}
 
-.book-accordion{border-top:0.5px solid var(--faint);border-bottom:0.5px solid var(--faint)}
-.book-header{display:flex;align-items:baseline;justify-content:space-between;padding:0.85rem 0;cursor:pointer}
+/* accordion */
+.book-accordion{border-top:0.5px solid var(--faint);border-bottom:0.5px solid var(--faint);margin-bottom:1.6rem}
+.book-header{display:flex;gap:1.1rem;align-items:center;padding:1rem 0;cursor:pointer}
 .book-header:hover .book-header-title{color:var(--paper)}
-.book-header-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.4rem;color:#b8ada0;transition:color 0.2s}
-.book-header-toggle{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--faint);transition:color 0.2s}
-.book-body{overflow:hidden;max-height:0;opacity:0;transition:max-height 0.4s ease,opacity 0.3s ease;padding:0}
-.book-accordion.open .book-body{max-height:3000px;opacity:1;padding-bottom:1.5rem}
+.book-header-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.5rem;color:var(--body);transition:color 0.2s}
+.book-status{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:lowercase;color:var(--quiet);margin-top:0.3rem}
+.book-header-toggle{margin-left:auto;font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--quiet);transition:color 0.2s;align-self:center}
 .book-accordion.open .book-header-toggle{color:var(--accent)}
 
-.book-status{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:lowercase;color:var(--dim);margin-bottom:0.4rem}
-.book-award{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.15em;text-transform:lowercase;color:var(--accent);margin-bottom:0.6rem}
-.book-award a{color:var(--accent);text-decoration:none}
-.book-award a:hover{color:var(--dim)}
-.book-meta{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:lowercase;color:var(--dim);margin-bottom:1.2rem}
-.book-desc{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:1.05rem;line-height:1.8;color:#b8ada0;margin-bottom:1.8rem}
+.book-body{overflow:hidden;max-height:0;opacity:0;transition:max-height 0.4s ease,opacity 0.3s ease}
+.book-accordion.open .book-body{max-height:4000px;opacity:1}
+.book-inner{padding-bottom:2rem}
 
-.book-cover{position:relative;display:block;margin-bottom:1.8rem;width:70%;margin-left:auto;margin-right:auto}
-.book-cover img{width:100%;display:block;filter:brightness(0.92)}
-.cover-rule-l{position:absolute;left:-8px;top:0;width:0.5px;height:100%;background:var(--accent);opacity:0.4}
-.cover-rule-b{position:absolute;bottom:-8px;left:0;width:100%;height:0.5px;background:var(--accent);opacity:0.4}
-.cover-corner{position:absolute;top:-5px;right:-5px;width:10px;height:10px;border-top:0.5px solid var(--dim);border-right:0.5px solid var(--dim)}
+/* per-book blurb */
+.book-blurb{margin-bottom:1.8rem}
+.book-blurb p{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.4rem;line-height:1.55;color:var(--paper);margin-bottom:0.7rem}
+.book-blurb cite{font-family:'DM Mono',monospace;font-style:normal;font-size:0.6rem;letter-spacing:0.18em;color:var(--accent);text-transform:lowercase}
 
-.buy-links{display:flex;flex-direction:column;gap:0.8rem;margin-bottom:2rem}
-.book-buy{display:inline-block;font-family:'DM Mono',monospace;font-size:0.58rem;font-weight:300;letter-spacing:0.2em;text-transform:lowercase;color:var(--dim);text-decoration:none;border-bottom:0.5px solid var(--faint);padding-bottom:2px;transition:color 0.2s,border-color 0.2s}
-.book-buy:hover{color:var(--paper);border-color:#5a5040}
+.book-cover{position:relative;display:block;width:46%;max-width:240px;margin:0 0 1.6rem}
+.book-cover img{width:100%;display:block}
+.cover-rule-b{position:absolute;bottom:-8px;left:0;width:100%;height:0.5px;background:var(--accent);opacity:0.5}
 
-.reviews{margin-top:2rem;display:flex;flex-direction:column;gap:0}
-.review{padding:1.2rem 0;border-top:0.5px solid var(--faint)}
-.review:last-child{border-bottom:0.5px solid var(--faint)}
-.review-quote{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1rem;line-height:1.8;color:#b8ada0;margin-bottom:0.6rem;border-left:1px solid var(--accent);padding-left:1rem}
-.review-attr{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.15em;text-transform:lowercase;color:var(--faint);padding-left:1rem}
-.review-attr a{color:var(--faint);text-decoration:none;transition:color 0.2s}
-.review-attr a:hover{color:var(--dim)}
+.book-desc{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:1.05rem;line-height:1.85;color:var(--body);margin-bottom:1.5rem}
 
-footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);display:flex;justify-content:flex-end}
-.footer-copy{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:#2e2b26;text-transform:lowercase}
+.buy-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:2rem}
+.book-buy{display:inline-block;font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:300;letter-spacing:0.18em;color:var(--accent);text-decoration:none;border-bottom:0.5px solid var(--faint);padding-bottom:3px;text-transform:lowercase;transition:color 0.2s}
+.book-buy:hover{color:var(--paper)}
+
+/* per-book sections */
+.sec{display:flex;align-items:center;gap:1rem;margin:2rem 0 0.9rem}
+.sec span{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.22em;text-transform:lowercase;color:var(--accent);white-space:nowrap}
+.sec::after{content:'';flex:1;border-top:0.5px solid var(--faint)}
+
+.press{border-top:0.5px solid var(--faint)}
+.press-item{display:flex;gap:1rem;align-items:baseline;padding:0.85rem 0;border-bottom:0.5px solid var(--faint)}
+.press-what{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1rem;color:var(--body);flex:1}
+.press-where{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:lowercase;white-space:nowrap}
+.press-where a{color:var(--accent);text-decoration:none;border-bottom:0.5px solid var(--faint);padding-bottom:2px;transition:color 0.2s}
+.press-where a:hover{color:var(--paper)}
+
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:0 2.2rem}
+@media (max-width:540px){.reviews{grid-template-columns:1fr}}
+.review{padding:1rem 0;border-top:0.5px solid var(--faint);display:flex;flex-direction:column}
+.review-quote{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:0.98rem;line-height:1.7;color:var(--body);margin-bottom:1rem}
+.review-attr{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:lowercase;margin-top:auto}
+.review-attr a{color:var(--accent);text-decoration:none;border-bottom:0.5px solid var(--faint);padding-bottom:2px;transition:color 0.2s}
+.review-attr a:hover{color:var(--paper)}
+
+footer{margin-top:2.5rem;padding-top:1rem;border-top:3px double var(--quiet);display:flex;justify-content:space-between}
+.footer-copy{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--quiet);text-transform:lowercase}
+
+@media (max-width:540px){
+  .page{padding:1.6rem 1.2rem}
+}
 </style>
 </head>
 <body>
 <div class="page">
+
+  <div class="cm tl"></div><div class="cm tr"></div><div class="cm bl"></div><div class="cm br"></div>
 
   <div class="name">
     <span>i·c</span>
@@ -86,6 +118,8 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
   </div>
 
   <p class="descriptor">fiction &amp; poetry writer</p>
+
+  <hr class="double-rule">
 
   <div class="nav-row">
     <div class="icon-group">
@@ -106,7 +140,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
         <span class="nav-icon-label">contact</span>
       </a>
     </div>
-    <div class="ndiv"></div>
+    <div class="spacer"></div>
     <div class="icon-group">
       <a href="https://www.instagram.com/i.c.morel/" class="nav-icon" target="_blank" rel="noopener">
         <img src="icons/icon-instagram.svg" alt="instagram">
@@ -123,63 +157,80 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
     </div>
   </div>
 
+  <p class="item-label"><span>books</span></p>
 
-    <div class="book-accordion" id="companionship">
-      <div class="book-header">
-        <span class="book-header-title">companionship</span>
+  <div class="book-accordion" id="companionship" data-latest>
+    <div class="book-header">
+      <div>
+        <p class="book-header-title">companionship</p>
+        <p class="book-status">available now · ebook</p>
       </div>
+      <span class="book-header-toggle">+</span>
+    </div>
 
-<a href="https://www.amazon.com/dp/B0H2RLW4RR/" class="book-cover" target="_blank" rel="noopener">
-  <div class="cover-rule-l"></div>
-  <div class="cover-corner"></div>
-  <img src="content/companionship_front_cover.jpg" alt="companionship cover">
-  <div class="cover-rule-b"></div>
-</a>
+    <div class="book-body">
+      <div class="book-inner">
 
+        <div class="book-blurb">
+          <p>"an incisive novel about relationships, both of the organic and paid-for varieties."</p>
+          <cite>Kirkus Reviews</cite>
+        </div>
+
+        <a href="https://www.amazon.com/dp/B0H2RLW4RR/" class="book-cover" target="_blank" rel="noopener">
+          <img src="content/companionship_front_cover.jpg" alt="Companionship by I.C. Morel — book cover">
+          <div class="cover-rule-b"></div>
         </a>
+
         <p class="book-desc">a man in tallinn has found the one job no man is supposed to want. paid companion for the lonely, the isolated, the elderly. the role exists in european legislation but not in culture, designed for women, borrowed from a practice that only makes sense in japan. he does it anyway, and he is good at it.
 the job asks him to be present for everyone. he is. the rest of his life arranges itself around that fact.</p>
+
         <div class="buy-links">
           <a href="https://www.amazon.com/dp/B0H2RLW4RR/" class="book-buy" target="_blank" rel="noopener">amazon →</a>
           <a href="https://www.barnesandnoble.com/w/companionship-ic-morel/1150284899" class="book-buy" target="_blank" rel="noopener">barnes &amp; noble →</a>
           <a href="https://www.kobo.com/us/en/ebook/companionship-1" class="book-buy" target="_blank" rel="noopener">kobo →</a>
         </div>
+
+        <div class="sec"><span>press &amp; awards</span></div>
+        <div class="press">
+          <div class="press-item">
+            <span class="press-what">literary titan silver book award</span>
+            <span class="press-where"><a href="https://literarytitan.com/2026/08/07/literary-titan-silver-book-award-18/" target="_blank" rel="noopener">literary titan →</a></span>
           </div>
-          <div class="review">
-            <p class="review-quote">"an incisive novel about relationships, both of the organic and paid-for varieties."</p>
-            <p class="review-attr"><a href="https://www.kirkusreviews.com/book-reviews/ic-morel/companionship/" target="_blank" rel="noopener">Kirkus →</a></p>
+          <div class="press-item">
+            <span class="press-what">featured in Kirkus Reviews vol. xciv, no. 18</span>
+            <span class="press-where"><a href="https://issuu.com/kirkus-reviews/docs/september_15_2026_volume_xciv_no" target="_blank" rel="noopener">kirkus →</a></span>
           </div>
+          <div class="press-item">
+            <span class="press-what">author interview — modern stoicism</span>
+            <span class="press-where"><a href="https://literarytitan.com/2026/07/14/modern-stoicism/" target="_blank" rel="noopener">literary titan →</a></span>
+          </div>
+        </div>
+
+        <div class="sec"><span>reviews</span></div>
+        <div class="reviews">
           <div class="review">
             <p class="review-quote">"a character study of a man who's very good at closeness and not very good at being known... conversational, melancholy, and often uncomfortably perceptive about the way people outsource connection while still needing it to feel real."</p>
-            <p class="review-attr"><a href="https://wp.me/p3cyvH-SPi" target="_blank" rel="noopener">Literary Titan</a></p>
+            <p class="review-attr"><a href="https://wp.me/p3cyvH-SPi" target="_blank" rel="noopener">Literary Titan →</a></p>
           </div>
           <div class="review">
             <p class="review-quote">"a short read well worth taking, no matter which genre you enjoy."</p>
-            <p class="review-attr"><a href="https://reedsy.com/discovery/book/companionship-ic-morel#review" target="_blank" rel="noopener">Robert Cain - Reedsy →</a></p>
+            <p class="review-attr"><a href="https://reedsy.com/discovery/book/companionship-ic-morel#review" target="_blank" rel="noopener">Robert Cain — Reedsy →</a></p>
           </div>
           <div class="review">
             <p class="review-quote">"yes, this one was hard. but I did keep thinking about it, especially about loneliness, emotional labor, intimacy, and what happens when something as human as companionship is converted into a service."</p>
-            <p class="review-attr"><a href="https://www.riteoffancy.com/2026/10/companionship-ic-morel-short-summary.html" target="_blank" rel="noopener">a.d. elliott - Rite of Fancy →</a></p>
+            <p class="review-attr"><a href="https://www.riteoffancy.com/2026/10/companionship-ic-morel-short-summary.html" target="_blank" rel="noopener">a.d. elliott — Rite of Fancy →</a></p>
           </div>
-            <div class="review">
-            <p class="review-quote">featured in the No. 18 edition of Kirkus Reviews</p>
-            <p class="review-attr"><a href="https://issuu.com/kirkus-reviews/docs/september_15_2026_volume_xciv_no" target="_blank" rel="noopener">Kirkus →</a></p>
-          </div>
-          <div class="review">
-            <p class="review-quote">a literary titan silver book award winner</p>
-            <p class="review-attr"><a href="https://literarytitan.com/2026/08/07/literary-titan-silver-book-award-18/" target="_blank" rel="noopener">Literary Titan →</a></p>
-          </div>
-          <div class="review">
-            <p class="review-quote">author interview</p>
-            <p class="review-attr"><a href="https://literarytitan.com/2026/07/14/modern-stoicism/" target="_blank" rel="noopener">Literary Titan →</a></p>
-          </div>
-    <footer>
-    <p class="footer-copy">© i·c morel</p>
-    </footer>
         </div>
+
       </div>
     </div>
   </div>
+
+  <footer>
+    <p class="footer-copy">© i·c morel</p>
+    <p class="footer-copy">icmorel.com</p>
+  </footer>
+
 </div>
 
 <script>
@@ -202,8 +253,6 @@ the job asks him to be present for everyone. he is. the rest of his life arrange
     });
   });
 
-
-
   if (window.location.hash) {
     const target = document.querySelector(window.location.hash);
     if (target && target.classList.contains('book-accordion')) {
@@ -211,9 +260,15 @@ the job asks him to be present for everyone. he is. the rest of his life arrange
       target.querySelector('.book-header-toggle').textContent = '−';
       setTimeout(() => target.scrollIntoView({behavior: 'smooth', block: 'start'}), 100);
     }
+  } else {
+    // no anchor: open the newest book by default
+    // (list books newest-first, or mark one with data-latest)
+    const latest = document.querySelector('.book-accordion[data-latest]') || document.querySelector('.book-accordion');
+    if (latest) {
+      latest.classList.add('open');
+      latest.querySelector('.book-header-toggle').textContent = '−';
+    }
   }
-
-
 </script>
 </body>
 </html>

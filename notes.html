@@ -12,13 +12,22 @@
 :root{
   --ink:#0e0d0b;
   --paper:#f5f0e8;
-  --dim:#7a7268;
-  --accent:#8b3a2a;
+  --body:#c9beb0;
+  --dim:#a39a8d;
+  --quiet:#8a8175;
+  --accent:#d1665a;
   --faint:#2a2620;
 }
-body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100vh;display:flex;justify-content:center;padding:3rem 1.5rem;overflow-x:hidden}
+body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100vh;display:flex;justify-content:center;padding:2.5rem 1.25rem 4rem;overflow-x:hidden}
 
-.page{width:100%;max-width:420px;display:flex;flex-direction:column;gap:0;position:relative}
+.page{width:100%;max-width:620px;border:1px solid var(--faint);padding:2.2rem 2rem;position:relative}
+
+/* corner marks */
+.cm{position:absolute;width:10px;height:10px}
+.cm.tl{top:-5px;left:-5px;border-top:0.5px solid var(--dim);border-left:0.5px solid var(--dim)}
+.cm.tr{top:-5px;right:-5px;border-top:0.5px solid var(--dim);border-right:0.5px solid var(--dim)}
+.cm.bl{bottom:-5px;left:-5px;border-bottom:0.5px solid var(--dim);border-left:0.5px solid var(--dim)}
+.cm.br{bottom:-5px;right:-5px;border-bottom:0.5px solid var(--dim);border-right:0.5px solid var(--dim)}
 
 /* puzzle back arrow */
 .back{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:4rem;color:var(--paper);text-decoration:none;display:inline-block;margin-bottom:3rem;cursor:pointer;transition:font-size 0.3s ease, color 0.3s ease;user-select:none;line-height:1}
@@ -30,8 +39,8 @@ body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100
 .accordion{border-top:0.5px solid var(--faint);margin-bottom:2rem}
 .accordion-header{display:flex;align-items:baseline;justify-content:space-between;padding:0.85rem 0;cursor:pointer;border-bottom:0.5px solid var(--faint)}
 .accordion-header:hover .acc-title{color:var(--paper)}
-.acc-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.15rem;color:#a09688;transition:color 0.2s}
-.acc-toggle{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--faint);transition:color 0.2s}
+.acc-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.15rem;color:var(--body);transition:color 0.2s}
+.acc-toggle{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--quiet);transition:color 0.2s}
 .accordion-header:hover .acc-toggle{color:var(--dim)}
 .accordion.open .acc-toggle{color:var(--accent)}
 
@@ -42,12 +51,12 @@ body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100
 .thing{margin:1.8rem 0}
 .thing a{text-decoration:none;color:inherit}
 .thing a:hover{text-decoration:underline;text-decoration-color:var(--faint)}
-.t1{font-weight:300;font-style:italic;font-size:1.3rem;color:#a09688}
-.t2{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;color:var(--dim);text-transform:lowercase}
-.t3{font-weight:300;font-size:1.05rem;color:#6a6058}
-.t4{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.08em;color:var(--faint)}
+.t1{font-weight:300;font-style:italic;font-size:1.3rem;color:var(--body)}
+.t2{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;color:var(--dim);text-transform:lowercase}
+.t3{font-weight:300;font-size:1.05rem;color:var(--body)}
+.t4{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;color:var(--quiet)}
 
-/* invisible text */
+/* invisible text — intentional easter egg, unchanged */
 .invisible{color:var(--ink);font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;user-select:text}
 .invisible a{color:var(--ink);text-decoration:none}
 .invisible a:hover{color:var(--ink)}
@@ -58,15 +67,21 @@ body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100
 .h-thing{margin-bottom:2rem}
 .h-thing a{text-decoration:none;color:inherit}
 .h-thing a:hover{text-decoration:underline;text-decoration-color:var(--faint)}
-.ht1{font-weight:300;font-style:italic;font-size:1.1rem;color:#6a6058}
-.ht2{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.1em;color:var(--faint);text-transform:lowercase;margin-top:0.2rem}
+.ht1{font-weight:300;font-style:italic;font-size:1.1rem;color:var(--quiet)}
+.ht2{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;color:var(--quiet);text-transform:lowercase;margin-top:0.2rem}
 
-footer{margin-top:4rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);display:flex;justify-content:flex-end}
-.footer-copy{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:#1e1c18;text-transform:lowercase}
+footer{margin-top:4rem;padding-top:1rem;border-top:3px double var(--quiet);display:flex;justify-content:space-between}
+.footer-copy{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--quiet);text-transform:lowercase}
+
+@media (max-width:540px){
+  .page{padding:1.6rem 1.2rem}
+}
 </style>
 </head>
 <body>
 <div class="page">
+
+  <div class="cm tl"></div><div class="cm tr"></div><div class="cm bl"></div><div class="cm br"></div>
 
   <!-- puzzle arrow: runs away twice, third click works -->
   <a class="back phase-1" id="back-arrow">←</a>
@@ -107,11 +122,11 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
           <p class="ht2">Triin Kerge</p>
         </div>
         <!-- add more things here -->
-		<div class="thing">
-			<p class="t4"><a href="https://www.imdb.com/title/tt23640230/" target="_blank" rel="noopener">the sauna sisterhood</a></p>
-		</div>
-		
-		
+        <div class="thing">
+          <p class="t4"><a href="https://www.imdb.com/title/tt23640230/" target="_blank" rel="noopener">the sauna sisterhood</a></p>
+        </div>
+
+
       </div>
 
     </div><!-- end accordion body -->
@@ -119,6 +134,7 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:0.5px solid var(--faint);di
 
   <footer>
     <p class="footer-copy">© i·c morel</p>
+    <p class="footer-copy">icmorel.com</p>
   </footer>
 
 </div>
