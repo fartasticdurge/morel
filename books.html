@@ -55,7 +55,7 @@ body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100
 .book-accordion{border-top:0.5px solid var(--faint);border-bottom:0.5px solid var(--faint);margin-bottom:1.6rem}
 .book-header{display:flex;gap:1.1rem;align-items:center;padding:1rem 0;cursor:pointer}
 .book-header:hover .book-header-title{color:var(--paper)}
-.book-header-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.5rem;color:var(--body);transition:color 0.2s}
+.book-header-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.7rem;color:var(--body);transition:color 0.2s}
 .book-status{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:lowercase;color:var(--quiet);margin-top:0.3rem}
 .book-header-toggle{margin-left:auto;font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--quiet);transition:color 0.2s;align-self:center}
 .book-accordion.open .book-header-toggle{color:var(--accent)}
@@ -66,10 +66,12 @@ body{background:var(--ink);font-family:'Cormorant Garamond',serif;min-height:100
 
 /* per-book blurb */
 .book-blurb{margin-bottom:1.8rem}
-.book-blurb p{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.4rem;line-height:1.55;color:var(--paper);margin-bottom:0.7rem}
+.book-blurb p{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:1.1rem;line-height:1.6;color:var(--paper);margin-bottom:0.7rem}
+.book-blurb a{color:inherit;text-decoration:none;transition:color 0.2s}
+.book-blurb a:hover{color:var(--accent)}
 .book-blurb cite{font-family:'DM Mono',monospace;font-style:normal;font-size:0.6rem;letter-spacing:0.18em;color:var(--accent);text-transform:lowercase}
 
-.book-cover{position:relative;display:block;width:46%;max-width:240px;margin:0 0 1.6rem}
+.book-cover{position:relative;display:block;width:46%;max-width:240px;margin:0 auto 1.6rem}
 .book-cover img{width:100%;display:block}
 .cover-rule-b{position:absolute;bottom:-8px;left:0;width:100%;height:0.5px;background:var(--accent);opacity:0.5}
 
@@ -163,7 +165,6 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:3px double var(--quiet);dis
     <div class="book-header">
       <div>
         <p class="book-header-title">companionship</p>
-        <p class="book-status">available now · ebook</p>
       </div>
       <span class="book-header-toggle">+</span>
     </div>
@@ -172,8 +173,8 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:3px double var(--quiet);dis
       <div class="book-inner">
 
         <div class="book-blurb">
-          <p>"an incisive novel about relationships, both of the organic and paid-for varieties."</p>
-          <cite>Kirkus Reviews</cite>
+          <p><a href="https://www.kirkusreviews.com/book-reviews/ic-morel/companionship/" target="_blank" rel="noopener">"an incisive novel about relationships, both of the organic and paid-for varieties."</a></p>
+          <cite><a href="https://www.kirkusreviews.com/book-reviews/ic-morel/companionship/" target="_blank" rel="noopener">Kirkus Reviews</a></cite>
         </div>
 
         <a href="https://www.amazon.com/dp/B0H2RLW4RR/" class="book-cover" target="_blank" rel="noopener">
